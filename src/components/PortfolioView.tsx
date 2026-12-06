@@ -223,10 +223,6 @@ export default function PortfolioView() {
     opacity: number;
   }>({ top: 0, height: 0, opacity: 0 });
 
-  // Cursor-following floating preview card (.prev)
-  const previewRef = useRef<HTMLDivElement>(null);
-  const previewPos = useRef({ tx: 0, ty: 0, cx: 0, cy: 0, active: false });
-
   // 4. Expanding Capability Panels ([data-panels])
   const panelsSectionRef = useRef<HTMLElement>(null);
   const panelsInView = useInView(panelsSectionRef, { amount: 0.3 });
@@ -302,35 +298,6 @@ export default function PortfolioView() {
     };
   }, []);
 
-  // Floating cursor preview smooth velocity-tilt loop (.prev)
-  useEffect(() => {
-    const onMove = (e: PointerEvent) => {
-      previewPos.current.tx = e.clientX;
-      previewPos.current.ty = e.clientY;
-    };
-    window.addEventListener("pointermove", onMove, { passive: true });
-    let raf = 0;
-    const loop = () => {
-      const p = previewPos.current;
-      const el = previewRef.current;
-      if (el && p.active) {
-        const dx = p.tx - p.cx;
-        p.cx += dx * 0.14;
-        p.cy += (p.ty - p.cy) * 0.14;
-        const rot = Math.max(-8, Math.min(8, dx * 0.05));
-        el.style.transform = `translate3d(${p.cx + 32}px, ${
-          p.cy - el.offsetHeight / 2
-        }px, 0) rotate(${rot}deg)`;
-      }
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    return () => {
-      window.removeEventListener("pointermove", onMove);
-      cancelAnimationFrame(raf);
-    };
-  }, []);
-
   // Auto-cycle expanding capability panels every 4.2s when visible
   useEffect(() => {
     if (!panelsInView || panelPaused) return;
@@ -359,7 +326,6 @@ export default function PortfolioView() {
   useEffect(() => {
     setHoveredIdx(null);
     setHlStyle((s) => ({ ...s, opacity: 0 }));
-    previewPos.current.active = false;
   }, [activeFilter]);
 
   // Pointer trail handler in Intro section ([data-trail])
@@ -399,8 +365,8 @@ export default function PortfolioView() {
     }, 1150);
   };
 
-  // Index row hover handler (slides .ix-hl + activates .prev)
-  const handleRowEnter = (idx: number, e: React.PointerEvent) => {
+  // Index row hover handler (slides .ix-hl)
+  const handleRowEnter = (idx: number) => {
     setHoveredIdx(idx);
     const rowEl = rowRefs.current[idx];
     if (rowEl) {
@@ -410,23 +376,12 @@ export default function PortfolioView() {
         opacity: 1,
       });
     }
-    if (!previewPos.current.active) {
-      previewPos.current.cx = e.clientX;
-      previewPos.current.tx = e.clientX;
-      previewPos.current.cy = e.clientY;
-      previewPos.current.ty = e.clientY;
-      previewPos.current.active = true;
-    }
   };
 
   const handleIndexLeave = () => {
     setHoveredIdx(null);
     setHlStyle((prev) => ({ ...prev, opacity: 0 }));
-    previewPos.current.active = false;
   };
-
-  const activePreviewProject =
-    hoveredIdx !== null ? filteredProjects[hoveredIdx] : null;
 
   return (
     <div className="relative min-h-screen bg-[#f4f2ee] text-[#0e0e0e]">
@@ -445,46 +400,6 @@ export default function PortfolioView() {
           </motion.div>
         )}
       </AnimatePresence>
-
-      {/* Floating Cursor-Following Project Preview (.prev) */}
-      <div
-        ref={previewRef}
-        className={`pointer-events-none fixed left-0 top-0 z-50 hidden w-56 overflow-hidden rounded-2xl border border-[#0e0e0e]/15 bg-white p-4 shadow-2xl transition-opacity duration-200 lg:block ${
-          activePreviewProject ? "opacity-100" : "opacity-0"
-        }`}
-      >
-        {activePreviewProject && (
-          <div>
-            <div
-              className="flex h-36 w-full items-center justify-center rounded-xl border border-[#0e0e0e]/10"
-              style={{ backgroundColor: activePreviewProject.cardTint }}
-            >
-              <div
-                className={`flex h-20 w-20 items-center justify-center overflow-hidden rounded-xl border border-[#0e0e0e]/10 shadow-sm ${
-                  activePreviewProject.logoBg
-                } ${activePreviewProject.logoPadding || ""}`}
-              >
-                <img
-                  src={activePreviewProject.logo}
-                  alt={activePreviewProject.name}
-                  className="h-full w-full object-contain"
-                />
-              </div>
-            </div>
-            <div className="mt-3 flex items-center justify-between">
-              <span className="text-sm font-bold text-[#0e0e0e]">
-                {activePreviewProject.name}
-              </span>
-              <span className="font-mono-ed rounded-full bg-[#ff4d1f] px-2 py-0.5 text-[10px] font-semibold text-white">
-                {activePreviewProject.role}
-              </span>
-            </div>
-            <div className="font-mono-ed mt-1 text-[11px] text-[#6e6a63]">
-              {activePreviewProject.sector}
-            </div>
-          </div>
-        )}
-      </div>
 
       {/* Scroll-triggered Floating Sticky Header (ah-past) */}
       <header
@@ -921,7 +836,7 @@ export default function PortfolioView() {
           <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
               <div className="font-mono-ed text-xs uppercase tracking-widest text-[#6e6a63]">
-                Complete Directory · Hover to Preview
+                Complete Directory
               </div>
               <h3 className="mt-1 text-2xl font-bold tracking-tight text-[#0e0e0e] sm:text-3xl">
                 All 11 Projects & Roles
@@ -990,7 +905,7 @@ export default function PortfolioView() {
                   href={project.website}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onPointerEnter={(e) => handleRowEnter(idx, e)}
+                  onPointerEnter={() => handleRowEnter(idx)}
                   className={`relative z-10 grid grid-cols-12 items-center gap-3 border-b border-[#0e0e0e]/10 px-4 py-4 transition-colors duration-200 last:border-b-0 sm:px-6 sm:py-5 ${
                     isAct ? "text-white" : "text-[#0e0e0e]"
                   }`}
