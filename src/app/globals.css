@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f4f2ee;
+  --paper-2: #ece9e3;
+  --white: #ffffff;
+  --ink: #0e0e0e;
+  --ink-2: #2a2927;
+  --mute: #6e6a63;
+  --line: rgba(14, 14, 14, 0.11);
+  --line-2: rgba(14, 14, 14, 0.24);
+  --acc: #ff4d1f;
+  --acc-2: #e03d12;
+  --sky: #cfe3f2;
+  --sand: #f1e2c9;
+  --mint: #d3e8d6;
+  --peach: #f6d2c2;
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--paper);
+    color: var(--ink);
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #ff4d1f;
+    color: #ffffff;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display), sans-serif;
+}
+
+.font-mono-ed {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+.font-serif-ed {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
