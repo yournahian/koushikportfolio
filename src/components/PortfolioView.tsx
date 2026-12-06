@@ -421,7 +421,7 @@ export default function PortfolioView() {
 
           <nav className="font-mono-ed hidden items-center gap-7 text-xs uppercase tracking-wider text-[#6e6a63] md:flex">
             <a href="#work" className="transition hover:text-[#0e0e0e]">
-              Work (11)
+              Work
             </a>
             <a href="#capabilities" className="transition hover:text-[#0e0e0e]">
               Capabilities
@@ -806,16 +806,12 @@ export default function PortfolioView() {
               01 / Selected Track Record
             </div>
             <h2 className="text-4xl font-bold tracking-tight text-[#0e0e0e] sm:text-6xl">
-              Selected work{" "}
-              <span className="font-serif-ed italic font-normal text-[#6e6a63]">
-                ({PROJECTS.length})
-              </span>
+              Selected work
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-[#6e6a63]">
             Highlights from 3–4 years moderating, managing, and representing
-            Web3 teams — followed by the complete interactive index of all 11
-            projects.
+            Web3 teams — followed by the complete interactive project index.
           </p>
         </div>
 
@@ -839,7 +835,7 @@ export default function PortfolioView() {
                 Complete Directory
               </div>
               <h3 className="mt-1 text-2xl font-bold tracking-tight text-[#0e0e0e] sm:text-3xl">
-                All 11 Projects & Roles
+                Projects & Roles
               </h3>
             </div>
 
