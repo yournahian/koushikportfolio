@@ -34,7 +34,12 @@ const newsreader = Newsreader({
 export const metadata: Metadata = {
   title: "Koushik Nir (@AhmedNir) — Web3 Moderator, Community Manager & Ambassador",
   description:
-    "Portfolio of Koushik Nir (@AhmedNir) — 3–4 years experience moderating, managing, and growing 11+ Web3 communities.",
+    "Portfolio of Koushik Nir (@AhmedNir) — 3–4 years experience moderating, managing, and growing Web3 communities.",
+  icons: {
+    icon: "/avatar.jpg",
+    shortcut: "/avatar.jpg",
+    apple: "/avatar.jpg",
+  },
 };
 
 export default function RootLayout({
