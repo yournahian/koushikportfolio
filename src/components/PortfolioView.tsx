@@ -606,10 +606,10 @@ export default function PortfolioView() {
               <div className="mt-4 flex flex-wrap gap-1.5">
                 {LANGUAGES.map((lang) => (
                   <span
-                    key={lang.name}
+                    key={lang}
                     className="font-mono-ed rounded-md border border-[#0e0e0e]/10 bg-[#f4f2ee] px-2 py-0.5 text-[10px] font-medium text-[#2a2927]"
                   >
-                    {lang.name}
+                    {lang}
                   </span>
                 ))}
               </div>
@@ -1178,17 +1178,12 @@ export default function PortfolioView() {
                 <div className="mt-4 space-y-2.5">
                   {LANGUAGES.map((lang) => (
                     <div
-                      key={lang.name}
-                      className="flex items-center justify-between rounded-xl border border-[#0e0e0e]/10 bg-white px-3.5 py-2.5"
+                      key={lang}
+                      className="flex items-center gap-2.5 rounded-xl border border-[#0e0e0e]/10 bg-white px-3.5 py-2.5"
                     >
-                      <div className="flex items-center gap-2">
-                        <span className="h-2 w-2 bg-[#ff4d1f]" />
-                        <span className="text-sm font-bold text-[#0e0e0e]">
-                          {lang.name}
-                        </span>
-                      </div>
-                      <span className="font-mono-ed rounded-full bg-[#ece9e3] px-2.5 py-0.5 text-[10px] font-medium text-[#2a2927]">
-                        {lang.level}
+                      <span className="h-2 w-2 bg-[#ff4d1f]" />
+                      <span className="text-sm font-bold text-[#0e0e0e]">
+                        {lang}
                       </span>
                     </div>
                   ))}
@@ -1340,7 +1335,7 @@ export default function PortfolioView() {
         <div className="grid grid-cols-2 gap-3.5 lg:grid-cols-4">
           {[
             {
-              target: 14,
+              target: 13,
               suffix: "+",
               label: "Web3 Projects Served",
               tint: "#cfe3f2",
@@ -1354,7 +1349,7 @@ export default function PortfolioView() {
             {
               target: 4,
               suffix: " Langs",
-              label: "Bangla · English · Hindi · Urdu",
+              label: "English · Bangla · Hindi · Urdu",
               tint: "#d3e8d6",
             },
             {

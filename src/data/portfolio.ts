@@ -58,12 +58,7 @@ export const CORE_SKILLS: string[] = [
   "Blockchain & Web3",
 ];
 
-export const LANGUAGES: { name: string; native: string; level: string }[] = [
-  { name: "Bangla", native: "Bengali", level: "Native" },
-  { name: "English", native: "English", level: "Fluent" },
-  { name: "Hindi", native: "हिन्दी", level: "Fluent" },
-  { name: "Urdu", native: "اردو", level: "Conversational" },
-];
+export const LANGUAGES: string[] = ["English", "Bangla", "Hindi", "Urdu"];
 
 export const PLATFORMS_TOOLS: string[] = [
   "Discord",
@@ -76,6 +71,7 @@ export const PLATFORMS_TOOLS: string[] = [
 ];
 
 export const PROJECTS: ProjectItem[] = [
+  // --- MODERATORS ---
   {
     id: "rialo",
     num: "01",
@@ -98,14 +94,14 @@ export const PROJECTS: ProjectItem[] = [
     name: "Sleepagotchi",
     role: "Moderator",
     category: "Moderator",
-    sector: "Web3 Wellness & AI",
+    sector: "Gamified Sleep & Web3 App",
     summary:
-      "Maintained a welcoming, scam-free community environment, assisted users with app mechanics, and supported campaign activations.",
-    highlights: ["24/7 Chat Moderation", "App Support", "Anti-Scam Defense"],
+      "Moderated the Sleepagotchi community across Discord and Telegram, assisted players with sleep-to-earn gameplay, Dino companions, and daily rewards, and kept channels safe and scam-free.",
+    highlights: ["24/7 Moderation", "Player Support", "Scam Prevention"],
     logo: "/logos/sleepagotchi.jpg",
     logoBg: "bg-[#24134a]",
     cardTint: "#cfe3f2",
-    website: "https://sleepagotchi.com",
+    website: "https://x.com/sleepagotchi",
     featured: true,
   },
   {
@@ -142,54 +138,8 @@ export const PROJECTS: ProjectItem[] = [
     featured: true,
   },
   {
-    id: "crsh-market",
-    num: "05",
-    name: "CRSH Market",
-    role: "Moderator",
-    category: "Moderator",
-    sector: "Web3 Prediction Market",
-    summary:
-      "Moderated live community channels, supported users during market events, and maintained safe, high-energy discussions.",
-    highlights: ["Event Moderation", "User Support", "Scam Prevention"],
-    logo: "/logos/crsh-market.jpg",
-    logoBg: "bg-[#4f00b5]",
-    cardTint: "#cfe3f2",
-    website: "https://www.crshmarket.com",
-  },
-  {
-    id: "lys-lab",
-    num: "06",
-    name: "Lys Lab",
-    role: "Moderator",
-    category: "Moderator",
-    sector: "Solana Data & AI Layer",
-    summary:
-      "Supported builders and community members, resolved technical questions, and kept Discord and Telegram channels organized.",
-    highlights: ["Builder Support", "Discord Ops", "Channel Hygiene"],
-    logo: "/logos/lys-lab.jpg",
-    logoBg: "bg-[#0a0b12]",
-    cardTint: "#ece9e3",
-    website: "https://lyslabs.ai",
-  },
-  {
-    id: "springx",
-    num: "07",
-    name: "SpringX",
-    role: "Ambassador",
-    category: "Ambassador",
-    sector: "Web3 Accelerator",
-    summary:
-      "Amplified cohort launches, created educational threads on X, and connected builders and founders to the SpringX ecosystem.",
-    highlights: ["Ecosystem Advocacy", "X Content", "Founder Network"],
-    logo: "/logos/springx.ico",
-    logoBg: "bg-white",
-    logoPadding: "p-1.5",
-    cardTint: "#f6d2c2",
-    website: "https://www.springx.net",
-  },
-  {
     id: "agentics-credit",
-    num: "08",
+    num: "05",
     name: "Agentics Credit",
     role: "Moderator",
     category: "Moderator",
@@ -204,14 +154,14 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "flowstate",
-    num: "09",
+    num: "06",
     name: "flowstate",
     role: "Moderator",
     category: "Moderator",
-    sector: "Public Goods & Streaming",
+    sector: "Web3 Ecosystem",
     summary:
-      "Facilitated builder discussions, helped grantees navigate streaming funding tools, and safeguarded community spaces.",
-    highlights: ["Builder Support", "Grant Guidance", "Safe Discussions"],
+      "Moderated community channels, welcomed and onboarded new members, shared ecosystem updates, and maintained a safe, active environment.",
+    highlights: ["Community Moderation", "Member Support", "Safe Channels"],
     logo: "/logos/flowstate.jpg",
     logoBg: "bg-[#005b7f]",
     cardTint: "#cfe3f2",
@@ -219,7 +169,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "stake-my-gold",
-    num: "10",
+    num: "07",
     name: "Stake my Gold",
     role: "Moderator",
     category: "Moderator",
@@ -234,7 +184,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "moviton",
-    num: "11",
+    num: "08",
     name: "MovitOn",
     role: "Moderator",
     category: "Moderator",
@@ -248,8 +198,40 @@ export const PROJECTS: ProjectItem[] = [
     website: "https://moviton.com",
   },
   {
+    id: "lys-lab",
+    num: "09",
+    name: "Lys Lab",
+    role: "Moderator",
+    category: "Moderator",
+    sector: "Solana Data & AI Layer",
+    summary:
+      "Supported builders and community members, resolved technical questions, and kept Discord and Telegram channels organized.",
+    highlights: ["Builder Support", "Discord Ops", "Channel Hygiene"],
+    logo: "/logos/lys-lab.jpg",
+    logoBg: "bg-[#0a0b12]",
+    cardTint: "#ece9e3",
+    website: "https://lyslabs.ai",
+  },
+
+  // --- AMBASSADORS (right below Moderation) ---
+  {
+    id: "springx",
+    num: "10",
+    name: "SpringX Finance",
+    role: "Ambassador",
+    category: "Ambassador",
+    sector: "DeFi Yield & Staking",
+    summary:
+      "Promoted SpringX Finance's DeFi yield and staking ecosystem through X content, community engagement, and organic user referrals.",
+    highlights: ["DeFi Advocacy", "X Content", "Community Growth"],
+    logo: "/logos/springx.png",
+    logoBg: "bg-[#04120c]",
+    cardTint: "#d3e8d6",
+    website: "https://x.com/SpringX_Finance",
+  },
+  {
     id: "qwertiai",
-    num: "12",
+    num: "11",
     name: "QwertiAI",
     role: "Ambassador",
     category: "Ambassador",
@@ -263,9 +245,11 @@ export const PROJECTS: ProjectItem[] = [
     cardTint: "#f6d2c2",
     website: "https://qwerti.ai",
   },
+
+  // --- TEAM MEMBER & COMMUNITY MANAGER ---
   {
     id: "ababil-pay",
-    num: "13",
+    num: "12",
     name: "Ababil Pay",
     role: "Team Member",
     category: "Team Member",
@@ -281,7 +265,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "achswap",
-    num: "14",
+    num: "13",
     name: "AchSwap",
     role: "Community Manager / Admin",
     category: "Community Manager",
@@ -331,7 +315,7 @@ export const CAPABILITIES = [
     description:
       "Turning global Layer-1 and protocol announcements into clear, culturally resonant regional communities with high daily participation.",
     points: [
-      "Fluent in Bangla, English, Hindi & Urdu",
+      "English, Bangla, Hindi & Urdu",
       "Regional onboarding & contributor nurturing",
       "Direct bridge between local users and core team",
     ],
@@ -393,7 +377,7 @@ export const FAQS = [
   },
   {
     q: "Which languages do you speak for regional moderation?",
-    a: "I communicate fluently in Bangla (Bengali), English, Hindi, and Urdu — making it easy to support diverse global and South Asian Web3 communities.",
+    a: "English, Bangla, Hindi, and Urdu — making it easy to support diverse global and regional Web3 communities.",
   },
   {
     q: "Which platforms and tools do you work with?",
