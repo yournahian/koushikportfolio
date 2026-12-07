@@ -837,7 +837,6 @@ export default function PortfolioView() {
                   { label: "Moderator", value: "Moderator" },
                   { label: "Community Manager", value: "Community Manager" },
                   { label: "Ambassador", value: "Ambassador" },
-                  { label: "Team Member", value: "Team Member" },
                 ] as { label: string; value: FilterTab }[]
               ).map((tab) => {
                 const active = activeFilter === tab.value;

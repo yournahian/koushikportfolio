@@ -158,7 +158,7 @@ export const PROJECTS: ProjectItem[] = [
     name: "flowstate",
     role: "Moderator",
     category: "Moderator",
-    sector: "Web3 Ecosystem",
+    sector: "DeFi",
     summary:
       "Moderated community channels, welcomed and onboarded new members, shared ecosystem updates, and maintained a safe, active environment.",
     highlights: ["Community Moderation", "Member Support", "Safe Channels"],
@@ -251,8 +251,8 @@ export const PROJECTS: ProjectItem[] = [
     id: "ababil-pay",
     num: "12",
     name: "Ababil Pay",
-    role: "Team Member",
-    category: "Team Member",
+    role: "Community Manager / Admin",
+    category: "Community Manager",
     sector: "AI & USDC Payments",
     summary:
       "Collaborated with the core team on community operations, user onboarding, and ecosystem growth initiatives.",
