@@ -263,21 +263,6 @@ export const PROJECTS: ProjectItem[] = [
     cardTint: "#d3e8d6",
     website: "https://ababilpay.com",
   },
-  {
-    id: "achswap",
-    num: "13",
-    name: "AchSwap",
-    role: "Community Manager / Admin",
-    category: "Community Manager",
-    sector: "DeFi DEX & Liquidity",
-    summary:
-      "Led end-to-end community operations, announcements, user onboarding, and engagement campaigns across Discord and Telegram.",
-    highlights: ["Discord & TG Admin", "Campaign Operations", "User Onboarding"],
-    logo: "/logos/achswap.jpg",
-    logoBg: "bg-[#003a8c]",
-    cardTint: "#cfe3f2",
-    website: "https://trade.achswap.app",
-  },
 ];
 
 export const CAPABILITIES = [

@@ -1334,7 +1334,7 @@ export default function PortfolioView() {
         <div className="grid grid-cols-2 gap-3.5 lg:grid-cols-4">
           {[
             {
-              target: 13,
+              target: 12,
               suffix: "+",
               label: "Web3 Projects Served",
               tint: "#cfe3f2",
