@@ -1,4 +1,8 @@
-export type RoleCategory = "Moderator" | "Community Manager" | "Ambassador";
+export type RoleCategory =
+  | "Moderator"
+  | "Community Manager"
+  | "Ambassador"
+  | "Team Member";
 
 export interface ProjectItem {
   id: string;
@@ -19,20 +23,57 @@ export interface ProjectItem {
 
 export const PROFILE = {
   name: "Koushik Nir",
-  firstName: "KOUSHIK",
+  displayName: "KOUSHIK NIR",
   handle: "@AhmedNir",
-  title: "Web3 Moderator · Community Manager · Ambassador",
+  avatar: "/avatar.jpg",
+  title: "Web3 Community Moderator & Manager",
   experience: "3–4 Years",
   availability: "Available for Web3 Roles",
+  summary:
+    "Dedicated Web3 Community Moderator with 3–4 years of experience supporting blockchain communities across Discord, Telegram, and X. Passionate about community growth, moderation, user support, and creating safe, engaging environments with a strong understanding of Web3 ecosystems and community operations.",
+  objective:
+    "Seeking a Web3 Community Moderator or Community Manager role where I can contribute my moderation experience, communication skills, and passion for building active, safe, and engaged blockchain communities.",
   contacts: {
     email: "koushiknir5@gmail.com",
     x: "@AhmedNir",
     xUrl: "https://x.com/AhmedNir",
     discord: "koushik03629",
-    telegram: "@koushiknir",
+    telegram: "@Koushiknir",
     telegramUrl: "https://t.me/koushiknir",
   },
 };
+
+export const CORE_SKILLS: string[] = [
+  "Web3 Community Moderation",
+  "Community Management",
+  "Discord Moderation",
+  "Telegram Moderation",
+  "Community Growth",
+  "User Support",
+  "Conflict Resolution",
+  "Scam Prevention",
+  "Community Engagement",
+  "Event Hosting",
+  "Team Collaboration",
+  "Blockchain & Web3",
+];
+
+export const LANGUAGES: { name: string; native: string; level: string }[] = [
+  { name: "Bangla", native: "Bengali", level: "Native" },
+  { name: "English", native: "English", level: "Fluent" },
+  { name: "Hindi", native: "हिन्दी", level: "Fluent" },
+  { name: "Urdu", native: "اردو", level: "Conversational" },
+];
+
+export const PLATFORMS_TOOLS: string[] = [
+  "Discord",
+  "Telegram",
+  "X (Twitter)",
+  "Notion",
+  "Google Workspace",
+  "Canva",
+  "GitBook",
+];
 
 export const PROJECTS: ProjectItem[] = [
   {
@@ -101,8 +142,38 @@ export const PROJECTS: ProjectItem[] = [
     featured: true,
   },
   {
-    id: "springx",
+    id: "crsh-market",
     num: "05",
+    name: "CRSH Market",
+    role: "Moderator",
+    category: "Moderator",
+    sector: "Web3 Prediction Market",
+    summary:
+      "Moderated live community channels, supported users during market events, and maintained safe, high-energy discussions.",
+    highlights: ["Event Moderation", "User Support", "Scam Prevention"],
+    logo: "/logos/crsh-market.jpg",
+    logoBg: "bg-[#4f00b5]",
+    cardTint: "#cfe3f2",
+    website: "https://www.crshmarket.com",
+  },
+  {
+    id: "lys-lab",
+    num: "06",
+    name: "Lys Lab",
+    role: "Moderator",
+    category: "Moderator",
+    sector: "Solana Data & AI Layer",
+    summary:
+      "Supported builders and community members, resolved technical questions, and kept Discord and Telegram channels organized.",
+    highlights: ["Builder Support", "Discord Ops", "Channel Hygiene"],
+    logo: "/logos/lys-lab.jpg",
+    logoBg: "bg-[#0a0b12]",
+    cardTint: "#ece9e3",
+    website: "https://lyslabs.ai",
+  },
+  {
+    id: "springx",
+    num: "07",
     name: "SpringX",
     role: "Ambassador",
     category: "Ambassador",
@@ -118,7 +189,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "agentics-credit",
-    num: "06",
+    num: "08",
     name: "Agentics Credit",
     role: "Moderator",
     category: "Moderator",
@@ -133,7 +204,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "flowstate",
-    num: "07",
+    num: "09",
     name: "flowstate",
     role: "Moderator",
     category: "Moderator",
@@ -148,7 +219,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "stake-my-gold",
-    num: "08",
+    num: "10",
     name: "Stake my Gold",
     role: "Moderator",
     category: "Moderator",
@@ -163,7 +234,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "moviton",
-    num: "09",
+    num: "11",
     name: "MovitOn",
     role: "Moderator",
     category: "Moderator",
@@ -177,9 +248,9 @@ export const PROJECTS: ProjectItem[] = [
     website: "https://moviton.com",
   },
   {
-    id: "qwaity",
-    num: "10",
-    name: "Qwaity",
+    id: "qwertiai",
+    num: "12",
+    name: "QwertiAI",
     role: "Ambassador",
     category: "Ambassador",
     sector: "DeFAI & Trading Terminal",
@@ -193,15 +264,31 @@ export const PROJECTS: ProjectItem[] = [
     website: "https://qwerti.ai",
   },
   {
+    id: "ababil-pay",
+    num: "13",
+    name: "Ababil Pay",
+    role: "Team Member",
+    category: "Team Member",
+    sector: "AI & USDC Payments",
+    summary:
+      "Collaborated with the core team on community operations, user onboarding, and ecosystem growth initiatives.",
+    highlights: ["Team Collaboration", "Community Ops", "Ecosystem Growth"],
+    logo: "/logos/ababil-pay.jpg",
+    logoBg: "bg-white",
+    logoPadding: "p-1",
+    cardTint: "#d3e8d6",
+    website: "https://ababilpay.com",
+  },
+  {
     id: "achswap",
-    num: "11",
-    name: "Achswap",
-    role: "Community Manager",
+    num: "14",
+    name: "AchSwap",
+    role: "Community Manager / Admin",
     category: "Community Manager",
     sector: "DeFi DEX & Liquidity",
     summary:
       "Led end-to-end community operations, announcements, user onboarding, and engagement campaigns across Discord and Telegram.",
-    highlights: ["Discord & TG Strategy", "Campaign Operations", "User Onboarding"],
+    highlights: ["Discord & TG Admin", "Campaign Operations", "User Onboarding"],
     logo: "/logos/achswap.jpg",
     logoBg: "bg-[#003a8c]",
     cardTint: "#cfe3f2",
@@ -244,7 +331,7 @@ export const CAPABILITIES = [
     description:
       "Turning global Layer-1 and protocol announcements into clear, culturally resonant regional communities with high daily participation.",
     points: [
-      "Accurate localization of core updates",
+      "Fluent in Bangla, English, Hindi & Urdu",
       "Regional onboarding & contributor nurturing",
       "Direct bridge between local users and core team",
     ],
@@ -305,15 +392,15 @@ export const FAQS = [
     a: "I'm open to Web3 Moderator, Regional Moderator, Community Manager, and Ambassador roles — both part-time and full-time, across Discord, Telegram, and X.",
   },
   {
-    q: "How many years of Web3 experience do you have?",
-    a: "I have 3–4 years of hands-on experience working directly with 11+ Web3 projects spanning Layer-1 chains (Rialo, MMIX), RWA protocols (Goldfish, Stake my Gold), Web3 wellness & AI (Sleepagotchi, Agentics Credit, Qwaity), DeFi DEXs (Achswap), and accelerators (SpringX).",
+    q: "Which languages do you speak for regional moderation?",
+    a: "I communicate fluently in Bangla (Bengali), English, Hindi, and Urdu — making it easy to support diverse global and South Asian Web3 communities.",
   },
   {
-    q: "Which platforms and moderation tools do you manage?",
-    a: "Discord (Carl-bot, Wick, Collab.Land, Guild.xyz, Ticket Tool, Dyno), Telegram (Rose, Safeguard, Combot), and X/Twitter for ambassador campaigns and community updates.",
+    q: "Which platforms and tools do you work with?",
+    a: "Discord, Telegram, X (Twitter), Notion, Google Workspace, Canva, and GitBook — along with standard Web3 moderation bots and ticketing workflows.",
   },
   {
     q: "How fast can we get started?",
-    a: "I can onboard within 24–48 hours. Send me a short message on Telegram (@koushiknir), Discord (koushik03629), X (@AhmedNir), or email (koushiknir5@gmail.com).",
+    a: "I can onboard within 24–48 hours. Send me a short message on Telegram (@Koushiknir), Discord (koushik03629), X (@AhmedNir), or email (koushiknir5@gmail.com).",
   },
 ];

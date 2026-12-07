@@ -16,10 +16,16 @@ import {
   Plus,
   Sparkles,
   ExternalLink,
+  Globe,
+  Wrench,
+  Target,
 } from "lucide-react";
 import {
   CAPABILITIES,
+  CORE_SKILLS,
   FAQS,
+  LANGUAGES,
+  PLATFORMS_TOOLS,
   PROCESS_PHASES,
   PROFILE,
   PROJECTS,
@@ -44,7 +50,7 @@ interface TrailItem {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Animated Count-Up Stat (ashishtewari.in [data-count])                      */
+/* Animated Count-Up Stat                                                     */
 /* -------------------------------------------------------------------------- */
 function CountUpNumber({
   target,
@@ -64,7 +70,6 @@ function CountUpNumber({
     const start = performance.now();
     const tick = (now: number) => {
       const t = Math.min(1, (now - start) / duration);
-      // expo.out
       const eased = t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
       setVal(Math.round(eased * target));
       if (t < 1) raf = requestAnimationFrame(tick);
@@ -82,7 +87,7 @@ function CountUpNumber({
 }
 
 /* -------------------------------------------------------------------------- */
-/* Sticky Stacking Featured Project Card (ashishtewari.in .wkc)               */
+/* Sticky Stacking Featured Project Card                                      */
 /* -------------------------------------------------------------------------- */
 function StackingProjectCard({
   project,
@@ -117,7 +122,6 @@ function StackingProjectCard({
         style={{ scale, backgroundColor: project.cardTint }}
         className="relative overflow-hidden rounded-[20px] border border-[#0e0e0e]/15 p-6 shadow-sm sm:p-10"
       >
-        {/* Scroll dim overlay */}
         <motion.div
           style={{ opacity: dimOpacity }}
           className="pointer-events-none absolute inset-0 z-20 bg-[#0e0e0e]"
@@ -197,22 +201,18 @@ function StackingProjectCard({
 /* Main Editorial Portfolio View                                              */
 /* -------------------------------------------------------------------------- */
 export default function PortfolioView() {
-  // 1. Hero scroll state (sticky topbar reveal - ah-past)
   const heroRef = useRef<HTMLElement>(null);
   const [pastHero, setPastHero] = useState(false);
 
-  // Hero subtle pointer parallax (AshHero.js lerp 0.06)
   const parallaxRef = useRef<HTMLDivElement>(null);
   const targetXRef = useRef(0);
   const currentXRef = useRef(0);
 
-  // 2. Intro pointer logo trail ([data-trail])
   const trailBoxRef = useRef<HTMLElement>(null);
   const lastTrailPos = useRef({ x: 0, y: 0 });
   const trailCounter = useRef(0);
   const [trails, setTrails] = useState<TrailItem[]>([]);
 
-  // 3. Filter & Interactive Index Table ([data-ix] + .ix-hl + .prev)
   const [activeFilter, setActiveFilter] = useState<FilterTab>("All");
   const indexListRef = useRef<HTMLDivElement>(null);
   const rowRefs = useRef<(HTMLAnchorElement | null)[]>([]);
@@ -223,13 +223,11 @@ export default function PortfolioView() {
     opacity: number;
   }>({ top: 0, height: 0, opacity: 0 });
 
-  // 4. Expanding Capability Panels ([data-panels])
   const panelsSectionRef = useRef<HTMLElement>(null);
   const panelsInView = useInView(panelsSectionRef, { amount: 0.3 });
   const [activePanel, setActivePanel] = useState(0);
   const [panelPaused, setPanelPaused] = useState(false);
 
-  // 5. Scroll-scrubbed Playhead Timeline ([data-tl])
   const timelineRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress: tlScroll } = useScroll({
     target: timelineRef,
@@ -240,13 +238,9 @@ export default function PortfolioView() {
   const [playheadPct, setPlayheadPct] = useState(4);
   const manualPhaseUntil = useRef(0);
 
-  // 6. Accordion FAQ ([data-acc])
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-
-  // 7. Closing CTA hover grin ([data-grin])
   const [ctaHover, setCtaHover] = useState(false);
 
-  // 8. Copy-to-clipboard toast
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
@@ -264,7 +258,6 @@ export default function PortfolioView() {
     setTimeout(() => setToastMsg(null), 2600);
   };
 
-  // Scroll listener for sticky floating header (ah-past)
   useEffect(() => {
     const onScroll = () => {
       if (!heroRef.current) return;
@@ -275,7 +268,6 @@ export default function PortfolioView() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Hero subtle pointer parallax loop (AshHero.js)
   useEffect(() => {
     const onMove = (e: PointerEvent) => {
       targetXRef.current = e.clientX / window.innerWidth - 0.5;
@@ -298,7 +290,6 @@ export default function PortfolioView() {
     };
   }, []);
 
-  // Auto-cycle expanding capability panels every 4.2s when visible
   useEffect(() => {
     if (!panelsInView || panelPaused) return;
     const id = window.setInterval(() => {
@@ -309,7 +300,6 @@ export default function PortfolioView() {
     return () => clearInterval(id);
   }, [panelsInView, panelPaused]);
 
-  // Sync timeline playhead with scroll progress ([data-tl])
   useEffect(() => {
     return tlScroll.on("change", (v) => {
       const wk = Math.min(12, Math.max(1, Math.floor(1 + v * 11.99)));
@@ -322,13 +312,11 @@ export default function PortfolioView() {
     });
   }, [tlScroll]);
 
-  // Reset hovered row on filter change
   useEffect(() => {
     setHoveredIdx(null);
     setHlStyle((s) => ({ ...s, opacity: 0 }));
   }, [activeFilter]);
 
-  // Pointer trail handler in Intro section ([data-trail])
   const handleTrailMove = (e: React.PointerEvent<HTMLElement>) => {
     if (e.pointerType !== "mouse" || !trailBoxRef.current) return;
     const rect = trailBoxRef.current.getBoundingClientRect();
@@ -365,7 +353,6 @@ export default function PortfolioView() {
     }, 1150);
   };
 
-  // Index row hover handler (slides .ix-hl)
   const handleRowEnter = (idx: number) => {
     setHoveredIdx(idx);
     const rowEl = rowRefs.current[idx];
@@ -401,7 +388,7 @@ export default function PortfolioView() {
         )}
       </AnimatePresence>
 
-      {/* Scroll-triggered Floating Sticky Header (ah-past) */}
+      {/* Scroll-triggered Floating Sticky Header */}
       <header
         className={`fixed left-0 right-0 top-0 z-40 border-b border-[#0e0e0e]/10 bg-[#f4f2ee]/95 backdrop-blur-md transition-transform duration-500 ${
           pastHero ? "translate-y-0" : "-translate-y-full"
@@ -413,9 +400,11 @@ export default function PortfolioView() {
             href="#"
             className="flex items-center gap-2.5 text-sm font-bold tracking-tight text-[#0e0e0e]"
           >
-            <span className="font-display flex h-7 w-7 items-center justify-center rounded-md bg-[#0e0e0e] text-base font-extrabold text-white">
-              K
-            </span>
+            <img
+              src={PROFILE.avatar}
+              alt={PROFILE.name}
+              className="h-8 w-8 rounded-full border border-[#0e0e0e]/15 object-cover"
+            />
             <span>KOUSHIK NIR</span>
           </a>
 
@@ -425,6 +414,9 @@ export default function PortfolioView() {
             </a>
             <a href="#capabilities" className="transition hover:text-[#0e0e0e]">
               Capabilities
+            </a>
+            <a href="#resume" className="transition hover:text-[#0e0e0e]">
+              Résumé
             </a>
             <a href="#process" className="transition hover:text-[#0e0e0e]">
               Process
@@ -445,21 +437,22 @@ export default function PortfolioView() {
       </header>
 
       {/* ================================================================== */}
-      {/* 1. HERO SECTION (AshHero architecture)                             */}
+      {/* 1. HERO SECTION                                                    */}
       {/* ================================================================== */}
       <section
         ref={heroRef}
         aria-label="Introduction"
         className="relative flex min-h-[94vh] flex-col justify-between p-3 sm:p-5"
       >
-        {/* Inner Framed Editorial Stage */}
         <div className="relative flex flex-1 flex-col justify-between overflow-hidden rounded-[22px] border border-[#0e0e0e]/12 bg-[#ece9e3] p-5 sm:p-8 lg:p-10">
           {/* Top Utility Row */}
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <span className="font-display flex h-9 w-9 items-center justify-center rounded-lg bg-[#0e0e0e] text-xl font-extrabold text-white">
-                K
-              </span>
+              <img
+                src={PROFILE.avatar}
+                alt={PROFILE.name}
+                className="h-10 w-10 rounded-full border border-[#0e0e0e]/15 object-cover"
+              />
               <div className="leading-tight">
                 <div className="text-xs font-bold uppercase tracking-wider text-[#0e0e0e]">
                   {PROFILE.name}
@@ -480,8 +473,8 @@ export default function PortfolioView() {
               >
                 Capabilities
               </a>
-              <a href="#process" className="transition hover:text-[#ff4d1f]">
-                Process
+              <a href="#resume" className="transition hover:text-[#ff4d1f]">
+                Résumé
               </a>
               <a href="#contact" className="transition hover:text-[#ff4d1f]">
                 Contact
@@ -498,9 +491,9 @@ export default function PortfolioView() {
             </div>
           </div>
 
-          {/* Center Giant Condensed Name + Right Editorial Panel */}
+          {/* Center Giant Condensed Name + Right Editorial Profile Card */}
           <div className="my-10 grid grid-cols-1 items-end gap-8 lg:my-0 lg:grid-cols-12">
-            {/* Left: Giant Display Title with <h1> </h1> tags & letter-by-letter reveal */}
+            {/* Left: Giant Display Title "KOUSHIK NIR." */}
             <div className="lg:col-span-8">
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
@@ -513,22 +506,27 @@ export default function PortfolioView() {
 
               <div ref={parallaxRef} className="will-change-transform">
                 <h1
-                  aria-label="Koushik"
-                  className="font-display flex flex-wrap text-[23vw] font-black uppercase leading-[0.82] tracking-[-0.02em] text-[#0e0e0e] sm:text-[18vw] lg:text-[15.5vw]"
+                  aria-label="Koushik Nir"
+                  className="font-display flex flex-wrap text-[18vw] font-black uppercase leading-[0.84] tracking-[-0.02em] text-[#0e0e0e] sm:text-[14vw] lg:text-[11.2vw]"
                 >
-                  {PROFILE.firstName.split("").map((char, i) => (
-                    <span key={i} className="inline-block overflow-hidden">
+                  {PROFILE.displayName.split("").map((char, i) => (
+                    <span
+                      key={i}
+                      className={`inline-block overflow-hidden ${
+                        char === " " ? "w-[0.26em]" : ""
+                      }`}
+                    >
                       <motion.span
                         initial={{ y: "108%" }}
                         animate={{ y: "0%" }}
                         transition={{
                           duration: 0.85,
-                          delay: 0.08 + i * 0.055,
+                          delay: 0.06 + i * 0.045,
                           ease: EASE_EXPO,
                         }}
                         className="inline-block"
                       >
-                        {char}
+                        {char === " " ? "\u00A0" : char}
                       </motion.span>
                     </span>
                   ))}
@@ -538,7 +536,7 @@ export default function PortfolioView() {
                       animate={{ y: "0%" }}
                       transition={{
                         duration: 0.85,
-                        delay: 0.5,
+                        delay: 0.6,
                         ease: EASE_EXPO,
                       }}
                       className="inline-block text-[#ff4d1f]"
@@ -549,7 +547,7 @@ export default function PortfolioView() {
                 </h1>
               </div>
 
-              <div className="mt-2 flex items-center justify-between">
+              <div className="mt-3 flex items-center justify-between">
                 <motion.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
@@ -569,59 +567,54 @@ export default function PortfolioView() {
               </div>
             </div>
 
-            {/* Right: AshHero Editorial Info Panel */}
+            {/* Right: Editorial Profile Panel with User Picture */}
             <motion.aside
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, delay: 0.3, ease: EASE_EXPO }}
               className="rounded-2xl border border-[#0e0e0e]/12 bg-white p-6 shadow-sm lg:col-span-4"
             >
-              <div className="flex items-center justify-between border-b border-[#0e0e0e]/10 pb-3.5">
-                <span className="font-mono-ed text-[11px] uppercase tracking-widest text-[#6e6a63]">
-                  Experience
-                </span>
-                <span className="font-mono-ed rounded-full bg-[#d3e8d6] px-2.5 py-0.5 text-xs font-semibold text-[#0e0e0e]">
-                  {PROFILE.experience}
-                </span>
+              <div className="flex items-center gap-4 border-b border-[#0e0e0e]/10 pb-4">
+                <img
+                  src={PROFILE.avatar}
+                  alt={PROFILE.name}
+                  className="h-16 w-16 shrink-0 rounded-2xl border border-[#0e0e0e]/15 object-cover"
+                />
+                <div className="min-w-0 flex-1">
+                  <div className="text-base font-bold text-[#0e0e0e]">
+                    {PROFILE.name}
+                  </div>
+                  <div className="font-mono-ed text-xs text-[#6e6a63]">
+                    {PROFILE.handle}
+                  </div>
+                  <span className="font-mono-ed mt-1.5 inline-block rounded-full bg-[#d3e8d6] px-2.5 py-0.5 text-[11px] font-semibold text-[#0e0e0e]">
+                    {PROFILE.experience} Experience
+                  </span>
+                </div>
               </div>
 
               <p className="mt-4 text-sm leading-relaxed text-[#2a2927]">
-                I build, moderate, and protect high-trust{" "}
+                Dedicated{" "}
                 <strong className="font-semibold text-[#0e0e0e]">
-                  Web3 communities
+                  Web3 Community Moderator & Manager
                 </strong>{" "}
-                — trusted by{" "}
-                <strong className="font-semibold text-[#0e0e0e]">
-                  11+ protocols
-                </strong>{" "}
-                across Layer-1s, DeFi, RWA, and AI.
+                building safe, active blockchain communities across Discord,
+                Telegram, and X.
               </p>
 
-              {/* Mini real logo stack */}
-              <div className="mt-5 flex items-center gap-2">
-                <div className="flex -space-x-2">
-                  {PROJECTS.slice(0, 6).map((p) => (
-                    <div
-                      key={p.id}
-                      title={p.name}
-                      className={`flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border-2 border-white ${
-                        p.logoBg
-                      } ${p.logoPadding || ""}`}
-                    >
-                      <img
-                        src={p.logo}
-                        alt={p.name}
-                        className="h-full w-full object-contain"
-                      />
-                    </div>
-                  ))}
-                </div>
-                <span className="font-mono-ed text-[11px] text-[#6e6a63]">
-                  +5 more teams
-                </span>
+              {/* Languages quick chips */}
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {LANGUAGES.map((lang) => (
+                  <span
+                    key={lang.name}
+                    className="font-mono-ed rounded-md border border-[#0e0e0e]/10 bg-[#f4f2ee] px-2 py-0.5 text-[10px] font-medium text-[#2a2927]"
+                  >
+                    {lang.name}
+                  </span>
+                ))}
               </div>
 
-              <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
+              <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
                 <a
                   href="#work"
                   className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#ff4d1f] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#0e0e0e]"
@@ -630,10 +623,10 @@ export default function PortfolioView() {
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
                 <a
-                  href="#contact"
+                  href="#resume"
                   className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#0e0e0e]/15 bg-[#f4f2ee] px-4 py-2.5 text-xs font-semibold text-[#0e0e0e] transition hover:border-[#0e0e0e]"
                 >
-                  Hire Me
+                  Résumé
                 </a>
               </div>
             </motion.aside>
@@ -685,14 +678,13 @@ export default function PortfolioView() {
       </section>
 
       {/* ================================================================== */}
-      {/* 2. INTRO STATEMENT + INTERACTIVE LOGO TRAIL ([data-trail])         */}
+      {/* 2. INTRO STATEMENT + INTERACTIVE LOGO TRAIL                        */}
       {/* ================================================================== */}
       <section
         ref={trailBoxRef}
         onPointerMove={handleTrailMove}
         className="relative overflow-hidden border-y border-[#0e0e0e]/10 bg-[#f4f2ee] px-4 py-24 sm:px-8 sm:py-36"
       >
-        {/* Dynamic pointer-spawned real project logos */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <AnimatePresence>
             {trails.map((item) => (
@@ -756,9 +748,7 @@ export default function PortfolioView() {
         </div>
       </section>
 
-      {/* ================================================================== */}
-      {/* REAL LOGO MARQUEE STRIP                                            */}
-      {/* ================================================================== */}
+      {/* REAL LOGO MARQUEE STRIP */}
       <section className="border-b border-[#0e0e0e]/10 bg-white py-5">
         <div className="overflow-hidden">
           <div className="animate-marquee flex items-center gap-3 pr-3">
@@ -794,7 +784,7 @@ export default function PortfolioView() {
       </section>
 
       {/* ================================================================== */}
-      {/* 3. FEATURED STACKING CARDS (.wkc) + FULL 11-PROJECT INDEX          */}
+      {/* 3. FEATURED STACKING CARDS + FULL PROJECT INDEX                    */}
       {/* ================================================================== */}
       <section
         id="work"
@@ -827,7 +817,7 @@ export default function PortfolioView() {
           ))}
         </div>
 
-        {/* Complete 11-Project Index with Sliding Highlight Bar (.ix-hl) */}
+        {/* Complete Project Directory with Sliding Highlight Bar */}
         <div className="mt-16">
           <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
@@ -847,12 +837,9 @@ export default function PortfolioView() {
                   { label: "Moderator", value: "Moderator" },
                   { label: "Community Manager", value: "Community Manager" },
                   { label: "Ambassador", value: "Ambassador" },
+                  { label: "Team Member", value: "Team Member" },
                 ] as { label: string; value: FilterTab }[]
               ).map((tab) => {
-                const count =
-                  tab.value === "All"
-                    ? PROJECTS.length
-                    : PROJECTS.filter((p) => p.category === tab.value).length;
                 const active = activeFilter === tab.value;
                 return (
                   <button
@@ -865,20 +852,19 @@ export default function PortfolioView() {
                         : "border-[#0e0e0e]/15 bg-white text-[#2a2927] hover:border-[#0e0e0e]"
                     }`}
                   >
-                    {tab.label} ({count})
+                    {tab.label}
                   </button>
                 );
               })}
             </div>
           </div>
 
-          {/* Index Table Container */}
           <div
             ref={indexListRef}
             onPointerLeave={handleIndexLeave}
             className="relative overflow-hidden rounded-2xl border border-[#0e0e0e]/12 bg-white"
           >
-            {/* Animated Sliding Highlight Bar (.ix-hl) */}
+            {/* Animated Sliding Highlight Bar */}
             <motion.div
               aria-hidden="true"
               animate={{
@@ -906,7 +892,6 @@ export default function PortfolioView() {
                     isAct ? "text-white" : "text-[#0e0e0e]"
                   }`}
                 >
-                  {/* Number */}
                   <div
                     className={`font-mono-ed col-span-2 text-xs sm:col-span-1 ${
                       isAct ? "text-white/60" : "text-[#6e6a63]"
@@ -915,7 +900,6 @@ export default function PortfolioView() {
                     {project.num}
                   </div>
 
-                  {/* Real Logo + Project Name */}
                   <div className="col-span-6 flex items-center gap-3.5 sm:col-span-4">
                     <div
                       className={`flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border ${
@@ -933,7 +917,6 @@ export default function PortfolioView() {
                     </span>
                   </div>
 
-                  {/* Sector (hidden on smallest screens) */}
                   <div
                     className={`hidden text-sm sm:col-span-3 sm:block ${
                       isAct ? "text-white/75" : "text-[#6e6a63]"
@@ -942,7 +925,6 @@ export default function PortfolioView() {
                     {project.sector}
                   </div>
 
-                  {/* Role Pill */}
                   <div className="col-span-3 flex justify-end sm:col-span-3 sm:justify-start">
                     <span
                       className={`font-mono-ed rounded-full px-3 py-1 text-[11px] font-medium transition ${
@@ -955,7 +937,6 @@ export default function PortfolioView() {
                     </span>
                   </div>
 
-                  {/* External Link Icon */}
                   <div className="col-span-1 flex justify-end">
                     <ExternalLink
                       className={`h-4 w-4 transition-transform ${
@@ -973,7 +954,7 @@ export default function PortfolioView() {
       </section>
 
       {/* ================================================================== */}
-      {/* 4. EXPANDING CAPABILITY PANELS ([data-panels])                     */}
+      {/* 4. EXPANDING CAPABILITY PANELS                                     */}
       {/* ================================================================== */}
       <section
         id="capabilities"
@@ -1075,117 +1056,291 @@ export default function PortfolioView() {
       </section>
 
       {/* ================================================================== */}
-      {/* 5. SCROLL-SCRUBBED PLAYHEAD TIMELINE ([data-tl])                   */}
+      {/* 5. MY RÉSUMÉ — CORE SKILLS, LANGUAGES, TOOLS & PROFILE (#resume)   */}
       {/* ================================================================== */}
       <section
-        id="process"
+        id="resume"
         className="mx-auto max-w-[1440px] px-4 py-20 sm:px-8 sm:py-28"
       >
-        <div className="mb-12">
-          <div className="font-mono-ed mb-2 text-xs uppercase tracking-widest text-[#ff4d1f]">
-            03 / Operating Playbook
+        <div className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <div className="font-mono-ed mb-2 text-xs uppercase tracking-widest text-[#ff4d1f]">
+              03 / Profile &amp; Skills
+            </div>
+            <h2 className="text-4xl font-bold tracking-tight text-[#0e0e0e] sm:text-6xl">
+              My{" "}
+              <span className="font-serif-ed italic font-normal">résumé</span>
+            </h2>
           </div>
-          <h2 className="text-4xl font-bold tracking-tight text-[#0e0e0e] sm:text-6xl">
-            Day one to{" "}
-            <span className="font-serif-ed italic font-normal">
-              full launch
-            </span>
-          </h2>
+          <p className="max-w-md text-sm leading-relaxed text-[#6e6a63]">
+            Core moderation skills, spoken languages, platforms, and career
+            focus — everything a Web3 team needs at a glance.
+          </p>
         </div>
 
-        <div
-          ref={timelineRef}
-          className="rounded-[20px] border border-[#0e0e0e]/12 bg-white p-6 sm:p-10"
-        >
-          {/* Live Scroll Playhead Track */}
-          <div className="relative mb-8 border-b border-[#0e0e0e]/10 pb-6">
-            <div className="font-mono-ed mb-3 flex justify-between text-[11px] uppercase tracking-wider text-[#6e6a63]">
-              <span>W1</span>
-              <span>W4</span>
-              <span>W8</span>
-              <span>W12+</span>
-            </div>
-            <div className="relative h-2 w-full rounded-full bg-[#ece9e3]">
-              <div
-                style={{ width: `${playheadPct}%` }}
-                className="h-full rounded-full bg-[#0e0e0e] transition-[width] duration-150"
-              />
-              <div
-                style={{ left: `${playheadPct}%` }}
-                className="font-mono-ed absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#ff4d1f] px-2.5 py-0.5 text-[10px] font-bold text-white shadow-sm transition-[left] duration-150"
-              >
-                W{playheadWeek}
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+          {/* Left Column: Portrait + Summary + Objective */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.7, ease: EASE_EXPO }}
+            className="flex flex-col justify-between gap-5 rounded-[20px] border border-[#0e0e0e]/12 bg-white p-6 sm:p-8 lg:col-span-5"
+          >
+            <div>
+              <div className="flex items-center gap-4">
+                <img
+                  src={PROFILE.avatar}
+                  alt={PROFILE.name}
+                  className="h-24 w-24 rounded-2xl border border-[#0e0e0e]/15 object-cover"
+                />
+                <div>
+                  <span className="font-mono-ed rounded-full bg-[#ff4d1f] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
+                    {PROFILE.experience}
+                  </span>
+                  <h3 className="mt-2 text-2xl font-bold tracking-tight text-[#0e0e0e]">
+                    {PROFILE.name}
+                  </h3>
+                  <p className="font-mono-ed text-xs text-[#6e6a63]">
+                    {PROFILE.title}
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-6 border-t border-[#0e0e0e]/10 pt-5">
+                <div className="font-mono-ed text-[11px] font-semibold uppercase tracking-widest text-[#6e6a63]">
+                  Professional Summary
+                </div>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#2a2927]">
+                  {PROFILE.summary}
+                </p>
               </div>
             </div>
-          </div>
 
-          {/* Interactive Phase Rows */}
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4">
-            {PROCESS_PHASES.map((p, idx) => {
-              const active = activePhase === idx;
-              return (
-                <button
-                  key={p.phase}
-                  type="button"
-                  onClick={() => {
-                    manualPhaseUntil.current = performance.now() + 2500;
-                    setActivePhase(idx);
-                  }}
-                  onPointerEnter={() => {
-                    if (window.innerWidth > 900) {
-                      manualPhaseUntil.current = performance.now() + 2500;
-                      setActivePhase(idx);
-                    }
-                  }}
-                  className={`cursor-pointer rounded-2xl border p-5 text-left transition-all duration-300 ${
-                    active
-                      ? "border-[#0e0e0e] bg-[#0e0e0e] text-white"
-                      : "border-[#0e0e0e]/10 bg-[#f4f2ee] text-[#0e0e0e] hover:border-[#0e0e0e]/40"
-                  }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <span
-                      className={`font-mono-ed text-xs font-semibold ${
-                        active ? "text-[#ff4d1f]" : "text-[#6e6a63]"
-                      }`}
-                    >
-                      {p.phase}
-                    </span>
-                    <span
-                      className={`font-mono-ed rounded-full px-2.5 py-0.5 text-[10px] ${
-                        active
-                          ? "bg-white/15 text-white"
-                          : "bg-white text-[#0e0e0e]"
-                      }`}
-                    >
-                      {p.weeks}
-                    </span>
-                  </div>
-                  <h3 className="mt-4 text-lg font-bold tracking-tight">
-                    {p.title}
-                  </h3>
-                  <p
-                    className={`mt-2 text-xs leading-relaxed ${
-                      active ? "text-white/75" : "text-[#6e6a63]"
-                    }`}
+            <div className="rounded-2xl border border-[#0e0e0e]/10 bg-[#f1e2c9] p-5">
+              <div className="font-mono-ed flex items-center gap-2 text-[11px] font-semibold uppercase tracking-widest text-[#0e0e0e]">
+                <Target className="h-3.5 w-3.5 text-[#ff4d1f]" />
+                Career Objective
+              </div>
+              <p className="mt-2 text-sm leading-relaxed text-[#2a2927]">
+                {PROFILE.objective}
+              </p>
+            </div>
+          </motion.div>
+
+          {/* Right Column: Core Skills + Languages + Platforms & Tools */}
+          <div className="flex flex-col gap-4 lg:col-span-7">
+            {/* Core Skills */}
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.7, delay: 0.08, ease: EASE_EXPO }}
+              className="rounded-[20px] border border-[#0e0e0e]/12 bg-white p-6 sm:p-8"
+            >
+              <div className="flex items-center justify-between border-b border-[#0e0e0e]/10 pb-3.5">
+                <span className="font-mono-ed text-xs font-semibold uppercase tracking-widest text-[#0e0e0e]">
+                  Core Skills
+                </span>
+                <span className="font-mono-ed text-[11px] text-[#6e6a63]">
+                  Web3 Operations
+                </span>
+              </div>
+
+              <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                {CORE_SKILLS.map((skill) => (
+                  <div
+                    key={skill}
+                    className="flex items-center gap-2.5 rounded-xl border border-[#0e0e0e]/10 bg-[#f4f2ee] px-3.5 py-2.5 text-xs font-semibold text-[#0e0e0e] transition hover:border-[#0e0e0e] hover:bg-[#0e0e0e] hover:text-white"
                   >
-                    {p.summary}
-                  </p>
-                </button>
-              );
-            })}
+                    <span className="h-2 w-2 shrink-0 bg-[#ff4d1f]" />
+                    <span>{skill}</span>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+
+            {/* Languages + Platforms & Tools */}
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {/* Languages */}
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.7, delay: 0.14, ease: EASE_EXPO }}
+                className="rounded-[20px] border border-[#0e0e0e]/12 bg-[#d3e8d6] p-6"
+              >
+                <div className="font-mono-ed flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#0e0e0e]">
+                  <Globe className="h-4 w-4 text-[#0e0e0e]" />
+                  Languages
+                </div>
+
+                <div className="mt-4 space-y-2.5">
+                  {LANGUAGES.map((lang) => (
+                    <div
+                      key={lang.name}
+                      className="flex items-center justify-between rounded-xl border border-[#0e0e0e]/10 bg-white px-3.5 py-2.5"
+                    >
+                      <div className="flex items-center gap-2">
+                        <span className="h-2 w-2 bg-[#ff4d1f]" />
+                        <span className="text-sm font-bold text-[#0e0e0e]">
+                          {lang.name}
+                        </span>
+                      </div>
+                      <span className="font-mono-ed rounded-full bg-[#ece9e3] px-2.5 py-0.5 text-[10px] font-medium text-[#2a2927]">
+                        {lang.level}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+
+              {/* Platforms & Tools */}
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.7, delay: 0.18, ease: EASE_EXPO }}
+                className="rounded-[20px] border border-[#0e0e0e]/12 bg-[#cfe3f2] p-6"
+              >
+                <div className="font-mono-ed flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#0e0e0e]">
+                  <Wrench className="h-4 w-4 text-[#0e0e0e]" />
+                  Platforms &amp; Tools
+                </div>
+
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {PLATFORMS_TOOLS.map((tool) => (
+                    <span
+                      key={tool}
+                      className="font-mono-ed rounded-xl border border-[#0e0e0e]/12 bg-white px-3.5 py-2 text-xs font-semibold text-[#0e0e0e]"
+                    >
+                      {tool}
+                    </span>
+                  ))}
+                </div>
+
+                <p className="mt-5 text-xs leading-relaxed text-[#2a2927]">
+                  Experienced with community automation, role-gating, ticket
+                  systems, documentation wikis, and campaign graphics.
+                </p>
+              </motion.div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* ================================================================== */}
-      {/* 6. BENTO COUNT-UP METRICS ([data-bento] + [data-count])            */}
+      {/* 6. SCROLL-SCRUBBED PLAYHEAD TIMELINE                               */}
       {/* ================================================================== */}
-      <section className="mx-auto max-w-[1440px] px-4 pb-20 sm:px-8 sm:pb-28">
+      <section
+        id="process"
+        className="border-t border-[#0e0e0e]/10 bg-[#ece9e3] px-4 py-20 sm:px-8 sm:py-28"
+      >
+        <div className="mx-auto max-w-[1440px]">
+          <div className="mb-12">
+            <div className="font-mono-ed mb-2 text-xs uppercase tracking-widest text-[#ff4d1f]">
+              04 / Operating Playbook
+            </div>
+            <h2 className="text-4xl font-bold tracking-tight text-[#0e0e0e] sm:text-6xl">
+              Day one to{" "}
+              <span className="font-serif-ed italic font-normal">
+                full launch
+              </span>
+            </h2>
+          </div>
+
+          <div
+            ref={timelineRef}
+            className="rounded-[20px] border border-[#0e0e0e]/12 bg-white p-6 sm:p-10"
+          >
+            <div className="relative mb-8 border-b border-[#0e0e0e]/10 pb-6">
+              <div className="font-mono-ed mb-3 flex justify-between text-[11px] uppercase tracking-wider text-[#6e6a63]">
+                <span>W1</span>
+                <span>W4</span>
+                <span>W8</span>
+                <span>W12+</span>
+              </div>
+              <div className="relative h-2 w-full rounded-full bg-[#ece9e3]">
+                <div
+                  style={{ width: `${playheadPct}%` }}
+                  className="h-full rounded-full bg-[#0e0e0e] transition-[width] duration-150"
+                />
+                <div
+                  style={{ left: `${playheadPct}%` }}
+                  className="font-mono-ed absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#ff4d1f] px-2.5 py-0.5 text-[10px] font-bold text-white shadow-sm transition-[left] duration-150"
+                >
+                  W{playheadWeek}
+                </div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4">
+              {PROCESS_PHASES.map((p, idx) => {
+                const active = activePhase === idx;
+                return (
+                  <button
+                    key={p.phase}
+                    type="button"
+                    onClick={() => {
+                      manualPhaseUntil.current = performance.now() + 2500;
+                      setActivePhase(idx);
+                    }}
+                    onPointerEnter={() => {
+                      if (window.innerWidth > 900) {
+                        manualPhaseUntil.current = performance.now() + 2500;
+                        setActivePhase(idx);
+                      }
+                    }}
+                    className={`cursor-pointer rounded-2xl border p-5 text-left transition-all duration-300 ${
+                      active
+                        ? "border-[#0e0e0e] bg-[#0e0e0e] text-white"
+                        : "border-[#0e0e0e]/10 bg-[#f4f2ee] text-[#0e0e0e] hover:border-[#0e0e0e]/40"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span
+                        className={`font-mono-ed text-xs font-semibold ${
+                          active ? "text-[#ff4d1f]" : "text-[#6e6a63]"
+                        }`}
+                      >
+                        {p.phase}
+                      </span>
+                      <span
+                        className={`font-mono-ed rounded-full px-2.5 py-0.5 text-[10px] ${
+                          active
+                            ? "bg-white/15 text-white"
+                            : "bg-white text-[#0e0e0e]"
+                        }`}
+                      >
+                        {p.weeks}
+                      </span>
+                    </div>
+                    <h3 className="mt-4 text-lg font-bold tracking-tight">
+                      {p.title}
+                    </h3>
+                    <p
+                      className={`mt-2 text-xs leading-relaxed ${
+                        active ? "text-white/75" : "text-[#6e6a63]"
+                      }`}
+                    >
+                      {p.summary}
+                    </p>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================== */}
+      {/* 7. BENTO COUNT-UP METRICS                                          */}
+      {/* ================================================================== */}
+      <section className="mx-auto max-w-[1440px] px-4 py-20 sm:px-8 sm:py-24">
         <div className="grid grid-cols-2 gap-3.5 lg:grid-cols-4">
           {[
             {
-              target: 11,
+              target: 14,
               suffix: "+",
               label: "Web3 Projects Served",
               tint: "#cfe3f2",
@@ -1197,9 +1352,9 @@ export default function PortfolioView() {
               tint: "#f1e2c9",
             },
             {
-              target: 24,
-              suffix: "/7",
-              label: "Moderation & Raid Coverage",
+              target: 4,
+              suffix: " Langs",
+              label: "Bangla · English · Hindi · Urdu",
               tint: "#d3e8d6",
             },
             {
@@ -1234,7 +1389,7 @@ export default function PortfolioView() {
       </section>
 
       {/* ================================================================== */}
-      {/* 7. EDITORIAL FAQ ACCORDION ([data-acc])                            */}
+      {/* 8. EDITORIAL FAQ ACCORDION                                         */}
       {/* ================================================================== */}
       <section
         id="faq"
@@ -1243,7 +1398,7 @@ export default function PortfolioView() {
         <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <div className="font-mono-ed mb-2 text-xs uppercase tracking-widest text-[#ff4d1f]">
-              04 / FAQ
+              05 / FAQ
             </div>
             <h2 className="text-4xl font-bold tracking-tight text-[#0e0e0e] sm:text-5xl">
               Questions,{" "}
@@ -1302,7 +1457,7 @@ export default function PortfolioView() {
       </section>
 
       {/* ================================================================== */}
-      {/* 8. CLOSING CONTACT SECTION (.closing + interactive [data-grin])    */}
+      {/* 9. CLOSING CONTACT SECTION                                         */}
       {/* ================================================================== */}
       <section
         id="contact"
@@ -1347,7 +1502,6 @@ export default function PortfolioView() {
 
           {/* 4 Direct Contact Cards */}
           <div className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {/* Email */}
             <div className="flex flex-col justify-between rounded-2xl border border-white/12 bg-[#171717] p-5 transition hover:border-[#ff4d1f]">
               <div className="flex items-center justify-between">
                 <span className="font-mono-ed text-[11px] uppercase tracking-wider text-white/50">
@@ -1376,7 +1530,6 @@ export default function PortfolioView() {
               </a>
             </div>
 
-            {/* X / Twitter */}
             <div className="flex flex-col justify-between rounded-2xl border border-white/12 bg-[#171717] p-5 transition hover:border-[#ff4d1f]">
               <div className="flex items-center justify-between">
                 <span className="font-mono-ed text-[11px] uppercase tracking-wider text-white/50">
@@ -1403,7 +1556,6 @@ export default function PortfolioView() {
               </a>
             </div>
 
-            {/* Discord */}
             <div className="flex flex-col justify-between rounded-2xl border border-white/12 bg-[#171717] p-5 transition hover:border-[#ff4d1f]">
               <div className="flex items-center justify-between">
                 <span className="font-mono-ed text-[11px] uppercase tracking-wider text-white/50">
@@ -1436,7 +1588,6 @@ export default function PortfolioView() {
               </button>
             </div>
 
-            {/* Telegram */}
             <div className="flex flex-col justify-between rounded-2xl border border-white/12 bg-[#171717] p-5 transition hover:border-[#ff4d1f]">
               <div className="flex items-center justify-between">
                 <span className="font-mono-ed text-[11px] uppercase tracking-wider text-white/50">
@@ -1471,7 +1622,7 @@ export default function PortfolioView() {
         <div className="font-mono-ed mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-4 px-4 text-xs text-[#6e6a63] sm:flex-row sm:px-8">
           <div>
             © {new Date().getFullYear()} {PROFILE.name} ({PROFILE.handle}) ·
-            Web3 Moderator & Community Manager
+            Web3 Community Moderator &amp; Manager
           </div>
           <div className="flex items-center gap-5">
             <a
